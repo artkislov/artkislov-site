@@ -1,4 +1,4 @@
-:root{--bg:#fbf6e9;--ink:#3b2a14;--accent:#c8791a;--green:#5f9a2e;--card:#fff;--line:#eadfc3}
+:root{--bg:#000;--ink:#fff;--accent:#e8b630;--green:#5f9a2e;--card:#111;--line:#2c2c2c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,'Times New Roman',serif}
 a{color:var(--accent)}
@@ -26,3 +26,16 @@ main{max-width:960px;margin:0 auto;padding:0 20px 40px}
 footer{max-width:960px;margin:0 auto;padding:24px 20px 40px;border-top:1px solid var(--line);color:#8a7954;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 h2{margin-top:36px}
 .gamehead>div{flex:1;min-width:240px}
+.soonwrap{position:relative}.badge{position:absolute;top:12px;left:12px;background:rgba(59,42,20,.88);color:#fff;font-size:13px;padding:4px 12px;border-radius:20px;letter-spacing:.3px}
+.card{transition:transform .2s,box-shadow .2s}a.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(120,80,20,.18)}.frame.poster{height:auto;background:#000}.frame.poster img{display:block;width:100%;height:auto}.soonbtn{background:#3b2a14;cursor:default}
+
+.hero p,.card p,footer{color:#cfcfcf}
+header .logo img{display:block;height:44px;width:auto}
+.btn{color:#1a1200}.soonbtn{background:#2c2c2c;color:#fff}
+.frame{border-color:#3a3a3a}
+.card{box-shadow:0 6px 20px rgba(255,255,255,.04)}a.card:hover{box-shadow:0 12px 28px rgba(232,182,48,.2)}
+.badge{background:rgba(0,0,0,.75);border:1px solid #555}
+.soon{background:#1a1a1a;color:#999}
+.gamehead img{box-shadow:0 6px 20px rgba(255,255,255,.08)}
+.shots img{border-color:#2c2c2c}
+footer a{color:var(--accent)}
