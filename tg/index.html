@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>artkislov games</title><link rel="icon" href="../assets/favicon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#000;color:#fff;font:16px/1.4 Arial,Helvetica,sans-serif;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.logo{display:block;margin:18px auto 6px;height:46px;width:auto}
+h1{font-size:20px;text-align:center;margin:4px 0 18px;font-weight:600;color:#e8b630}
+.g{display:flex;align-items:center;gap:14px;background:#111;border:1px solid #2c2c2c;border-radius:18px;padding:10px;margin-bottom:12px;text-decoration:none;color:inherit}
+.g:active{background:#1a1a1a}
+.g img{width:76px;height:76px;border-radius:16px;object-fit:cover;flex:none}
+.g b{display:block;font-size:18px}.g span{color:#bbb;font-size:14px}
+.g i{margin-left:auto;font-style:normal;background:#e8b630;color:#1a1200;font-weight:700;border-radius:20px;padding:8px 16px}
+h2{font-size:15px;color:#9a9a9a;font-weight:600;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button,.b{flex:1;min-width:130px;border:0;border-radius:14px;padding:13px 10px;font:700 16px Arial;background:#222;color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+.star{background:linear-gradient(#ffe27a,#f2a81f);color:#4a2c00}
+.tg{background:#2aabee}
+#thanks{display:none;text-align:center;color:#8be28b;margin-top:10px}
+.pay{display:none}.in-tg.pay-on .pay{display:block}
+footer{margin-top:26px;text-align:center;color:#777;font-size:13px}footer a{color:#999}
+</style></head><body>
+<img class="logo" src="../assets/logo.png" alt="artkislov">
+<h1 id="t-h">Cheerful little games</h1>
+<a class="g" href="../fruit-orchard/play/index.html"><img src="../assets/fruit-orchard-icon.png" alt=""><div><b>Fruit Orchard</b><span id="d1">Catch the ripe fruit</span></div><i class="pl">Play</i></a>
+<a class="g" href="../fluffy-balls/play/index.html"><img src="../assets/fluffy-balls-icon.png" alt=""><div><b>Colorful Fluffy Balls</b><span id="d2">Line up fluffy balls</span></div><i class="pl">Play</i></a>
+<a class="g" href="../purrfect-swat/play/index.html"><img src="../purrfect-swat/assets/purrfect-swat-icon.png" alt=""><div><b>Purrfect Swat!</b><span id="d3">Swat flies, spare the bees</span></div><i class="pl">Play</i></a>
+
+<div class="pay" id="pay">
+<h2 id="t-s">Support the studio</h2>
+<div class="row"><button class="star" data-sku="support_25">⭐ 25</button><button class="star" data-sku="support_100">⭐ 100</button></div>
+<div id="thanks">Thank you! 💛</div>
+</div>
+
+<h2 id="t-c">Community</h2>
+<div class="row"><a class="b tg" id="ch" href="#">📣 Channel</a><button id="share">↗ Share</button></div>
+<footer><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · hello@artkislov.com</footer>
+<script src="config.js"></script><script src="tg.js"></script>
+<script>
+(function(){
+var C=window.ARTK,ru=/^(ru|be|uk)/i.test(navigator.language||"");
+function setRu(){
+ if(window.ArtkTG&&ArtkTG.W)try{ru=/^(ru|be|uk)/i.test(ArtkTG.W.initDataUnsafe.user.language_code||"")||ru}catch(e){}
+ if(!ru)return;
+ var m={"t-h":"Весёлые маленькие игры","d1":"Лови спелые фрукты","d2":"Собери пушистые шарики","d3":"Лови мух, не трогай пчёл","t-s":"Поддержать студию","t-c":"Сообщество"};
+ for(var k in m)document.getElementById(k).textContent=m[k];
+ document.getElementById("ch").textContent="📣 Канал";document.getElementById("share").textContent="↗ Поделиться";
+ document.getElementById("thanks").textContent="Спасибо! 💛";
+ var p=document.querySelectorAll(".pl");for(var i=0;i<p.length;i++)p[i].textContent="Играть";
+}
+function ready(){
+ setRu();
+ if(C.API)document.documentElement.className+=" pay-on";
+ document.getElementById("ch").onclick=function(e){e.preventDefault();ArtkTG.openLink?ArtkTG.openLink("https://t.me/"+C.CHANNEL):location.href="https://t.me/"+C.CHANNEL};
+ document.getElementById("share").onclick=function(){
+  var u="https://t.me/"+C.BOT+"/"+C.APPS.hub,t=ru?"Классные мини-игры от artkislov":"Cute little games by artkislov";
+  var l="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t);
+  ArtkTG.openLink?ArtkTG.openLink(l):window.open(l,"_blank")};
+ var b=document.querySelectorAll("[data-sku]");
+ for(var i=0;i<b.length;i++)b[i].onclick=function(){var s=this.getAttribute("data-sku");
+  ArtkTG.buy(s,function(ok){if(ok)document.getElementById("thanks").style.display="block"})};
+}
+if(window.ArtkTG&&ArtkTG.ready)ready();else{document.addEventListener("artk-tg-ready",ready);if(!(window.ArtkTG&&ArtkTG.inTelegram))document.addEventListener("DOMContentLoaded",ready)}
+})();
+</script></body></html>

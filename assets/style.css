@@ -39,3 +39,5 @@ header .logo img{display:block;height:44px;width:auto}
 .gamehead img{box-shadow:0 6px 20px rgba(255,255,255,.08)}
 .shots img{border-color:#2c2c2c}
 footer a{color:var(--accent)}
+
+.btn.tgbtn{background:#2aabee;color:#fff;margin-left:8px}

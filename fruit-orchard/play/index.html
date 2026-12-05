@@ -48,6 +48,7 @@ body.muted .sg .w{display:none}
 </style>
 </head>
 <body>
+<script src="/tg/config.js"></script><script src="/tg/tg.js"></script>
 <canvas id="c"></canvas>
 <div id="hud">
   <div class="frame" id="fs"><img class="f" id="hsimg" alt=""><div id="num">0</div></div>
@@ -136,6 +137,7 @@ Object.keys(SRC).forEach(function(k){var i=new Image();i.onload=function(){IM[k]
 function setSkin(){var k=HUDI[li===3?2:(li===2?1:0)];$('hsimg').src=k.s;$('hlimg').src=k.l;$('sndimg').src=k.n}
 function setHud(){elNum.textContent=score;fitNum();for(var i=0;i<3;i++)hearts[i].src=i<lives?SRC.heart:SRC.heartg}
 function run(){
+  if(window.ArtkTG)ArtkTG.hideOffer();
   items=[];lives=3;spawnT=0;starT=0;starDone=false;running=true;lock=false;pend=null;last=performance.now();girl.x=0;
   setSkin();setHud();hud.style.display='flex';
   Object.keys(screens).forEach(function(n){screens[n].style.display='none'});
@@ -144,14 +146,23 @@ function run(){
 function newGame(){if(!ready)return;Music.start();li=0;score=0;run()}
 function nextLevel(){li++;score=0;run()}
 function startBonus(){li=5;score=0;run()}
-function showVictory(){running=false;hud.style.display='none';upBest();var t=tot();$('v1a').textContent=t;$('v1b').textContent=best;showScreen('victory')}
+function showVictory(){if(window.ArtkTG)ArtkTG.hideOffer();running=false;hud.style.display='none';upBest();var t=tot();$('v1a').textContent=t;$('v1b').textContent=best;showScreen('victory')}
 function tot(){return cur().base+score}
 function upBest(){var t=tot();if(t>best){best=t;try{sessionStorage.setItem('fo-best',String(best))}catch(e){}}}
 function showOver(){
   running=false;hud.style.display='none';upBest();var c=cur(),t=tot();
   $(c.pre+'f').textContent=t;$(c.pre+'a').textContent=t;$(c.pre+'b').textContent=best;showScreen(c.over);
+  if(window.ArtkTG)ArtkTG.offer({sku:'revive_fruit',onGranted:revive});
+}
+function revive(){
+  if(running)return;
+  items=[];lives=2;spawnT=0;starT=0;starDone=false;running=true;lock=false;pend=null;last=performance.now();
+  setHud();hud.style.display='flex';
+  Object.keys(screens).forEach(function(n){screens[n].style.display='none'});
+  requestAnimationFrame(loop);
 }
 function showNext(){
+  if(window.ArtkTG)ArtkTG.hideOffer();
   running=false;hud.style.display='none';upBest();var c=cur(),t=tot();
   $(c.np+'a').textContent=t;$(c.np+'b').textContent=best;showScreen(c.next);
 }
